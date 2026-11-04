@@ -18,14 +18,15 @@ const CAM_Z = 10
 
 function layout(aspect, vw, vh) {
   if (aspect < 0.8) {
-    const r = Math.min(0.62, vw * 0.17)
+    // Portrait: a 2×2 constellation of portals around the title.
+    const r = Math.min(0.6, vw * 0.15, vh * 0.075)
     return {
       r,
-      reality: [-vw * 0.25, vh * 0.27, 0],
-      space: [vw * 0.25, vh * 0.27, 0],
-      thoughts: [-vw * 0.2, -vh * 0.2, 0],
-      secret: [vw * 0.22, -vh * 0.2, 0],
-      artifact: [vw * 0.42, vh * 0.08, 1],
+      reality: [-vw * 0.25, vh * 0.31, 0],
+      space: [vw * 0.25, vh * 0.31, 0],
+      thoughts: [-vw * 0.25, -vh * 0.17, 0],
+      secret: [vw * 0.25, -vh * 0.17, 0],
+      artifact: [vw * 0.43, vh * 0.05, 1],
     }
   }
   const r = THREE.MathUtils.clamp(Math.min(vw, vh) * 0.13, 0.6, 1.05)
@@ -152,7 +153,8 @@ export default function MainWorld({ quality }) {
         day={day}
         core={<ThoughtCore r={L.r * 0.82} quality={quality} />}
         onEnter={() => enter('thoughts', L.thoughts)}
-              />
+        labelSide={aspect < 0.8 ? 'top' : 'bottom'}
+      />
       {secret && (
         <PortalGate
           position={L.secret}
@@ -163,6 +165,7 @@ export default function MainWorld({ quality }) {
           day={day}
           core={<MonolithCore r={L.r * 0.7} />}
           onEnter={() => enter('secret', L.secret)}
+          labelSide={aspect < 0.8 ? 'top' : 'bottom'}
         />
       )}
 

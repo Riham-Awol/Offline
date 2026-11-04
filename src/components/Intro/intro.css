@@ -142,3 +142,12 @@
 .intro-enter.is-help .intro-enter-line {
   transform: scaleX(1);
 }
+
+@media (max-width: 760px) {
+  .intro-meta .dim {
+    display: none;
+  }
+  .intro-ui {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 58px);
+  }
+}

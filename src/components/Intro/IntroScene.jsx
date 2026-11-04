@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, MeshReflectorMaterial, Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
@@ -36,7 +36,8 @@ export default function IntroScene({ quality = 'high' }) {
   const group = useRef()
   const card = useRef()
   const sparks = useRef()
-  const low = quality === 'low'
+  // Locked at mount: rebuilding the lines mid-drag would erase the visitor's progress.
+  const [low] = useState(quality === 'low')
   const portrait = size.width / size.height < 0.85
 
   // Camera rig: steeper on portrait screens so the stack of lines reads taller.
@@ -53,8 +54,9 @@ export default function IntroScene({ quality = 'high' }) {
     const dist = rig.pos.distanceTo(rig.target)
     const visH = 2 * dist * Math.tan(THREE.MathUtils.degToRad(40) / 2)
     const visW = visH * (size.width / size.height)
-    return Math.min(1, (visW * 0.98) / REQUIRED_W)
-  }, [rig, size.width, size.height])
+    // On portrait screens let the card start half off-screen so the lines can be larger.
+    return Math.min(1, (visW * (portrait ? 1.22 : 0.98)) / REQUIRED_W)
+  }, [rig, size.width, size.height, portrait])
 
   const sim = useMemo(
     () => ({

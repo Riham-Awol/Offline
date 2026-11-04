@@ -212,10 +212,18 @@
 
 @media (max-width: 760px) {
   .world-title {
-    font-size: clamp(46px, 15.5vw, 120px);
+    font-size: clamp(36px, 11.4vw, 96px);
   }
   .world-center {
+    top: 44%;
     transform: translate(-50%, -50%);
+  }
+  .world-kicker {
+    display: none;
+  }
+  .world-sub {
+    font-size: 16px;
+    max-width: 28ch;
   }
   .world-cta {
     width: 100%;
