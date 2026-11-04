@@ -1,0 +1,92 @@
+.fb {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  overflow: auto;
+}
+.fb-intro,
+.fb-world {
+  display: grid;
+  gap: 30px;
+  justify-items: center;
+  width: min(900px, 100%);
+}
+.fb-title {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(30px, 6vw, 90px);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.fb-track {
+  position: relative;
+  width: min(640px, 92vw);
+  height: 200px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  touch-action: none;
+}
+.fb-line {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(245, 245, 247, 0.06) 0 var(--cut), #f5f5f7 var(--cut));
+  box-shadow: 0 0 10px rgba(245, 245, 247, 0.3);
+}
+.fb-card {
+  position: absolute;
+  top: 50%;
+  width: 92px;
+  height: 146px;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1b1e27, #07080c 60%, #11131a);
+  border: 1px solid #c6c9d3;
+  box-shadow: 0 30px 40px rgba(0, 0, 0, 0.6);
+  display: grid;
+  align-content: space-between;
+  padding: 10px;
+  text-align: left;
+  font-size: 10px;
+  pointer-events: none;
+}
+.fb-card .mono {
+  font-size: 6px;
+  color: #c6c9d3;
+}
+.fb-big {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(54px, 12vw, 200px);
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+.fb-sub {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 26px);
+  max-width: 34ch;
+  color: var(--silver);
+}
+.fb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.fb-note {
+  font-size: 9px;
+  letter-spacing: 0.26em;
+}
+.fb-back {
+  position: fixed;
+  left: 16px;
+  top: 64px;
+  z-index: 20;
+}
