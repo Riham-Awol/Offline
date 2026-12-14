@@ -1,5 +1,18 @@
+<div align="center">
+
 # OFFLINE®
 
+**Disconnect from routine. Reconnect with life. An immersive 3D experience-brand website.**
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://offline-ten-mu.vercel.app)
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=white) ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+🔗 **Live:** [offline-ten-mu.vercel.app](https://offline-ten-mu.vercel.app)
+
+</div>
+
+---
 > Disconnect from routine. Reconnect with life.
 
 An immersive 3D web experience built around one idea: *life is happening right now — stop existing on autopilot.*
